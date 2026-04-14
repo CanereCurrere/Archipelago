@@ -7,12 +7,17 @@ def CompositeIdFromLocation(loc: SmLocC) -> int:
     else:
         return loc.id
     
-def CompositeNameFromLocation(region: SmRegionC, loc: SmLocC) -> int:
+def CompositeNameFromLocation(loc: SmLocC) -> int:
+    targetId = CompositeIdFromLocation(loc)
+    target = RegionHelper.IdRegions()[targetId]
+    return target.regionName
+
+def CompositeNameFromConnection(region: SmRegionC, loc: SmLocC) -> int:
     targetId = CompositeIdFromLocation(loc)
     target = RegionHelper.IdRegions()[targetId]
     return f"{region.name} - {target.regionName}"
 
-def CompositeNameFromLocationSimple(loc: SmLocC) -> str:
-    locId = CompositeIdFromLocation(loc)
-    region = RegionHelper.IdRegions()[locId]
-    return CompositeNameFromLocation(region)
+# def CompositeNameFromLocationSimple(loc: SmLocC) -> str:
+#     locId = CompositeIdFromLocation(loc)
+#     region = RegionHelper.IdRegions()[locId]
+#     return CompositeNameFromLocation(region)

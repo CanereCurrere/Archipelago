@@ -7,22 +7,19 @@ if TYPE_CHECKING:
 
 from typing import Dict
 from BaseClasses import Location
-from .subclasses import SamAndMaxRegionContainer as SmRegionC, SubRegionContainer as SmSubRegionC, SamAndMaxSubLocationContainer as SubLoc
+from .subclasses import SamAndMaxRegionContainer as SmRegionC, SubRegionContainer as SmSubRegionC, SamAndMaxSubLocationContainer as SubLoc, SamAndMaxItem
 from .regionHelper import RegionHelper
-from .locationHelper import CompositeNameFromLocation, CompositeIdFromLocation, CompositeNameFromLocationSimple
+from .locationHelper import CompositeNameFromLocation, CompositeIdFromLocation
 from .itemHelper import ItemHelper, IsMax, IsWires, IsMiniGame
-
-import logging
 
 class SamAndMaxLocation(Location):
     game = "Sam and Max - Hit the Road"
 
 def create_all_locations(world: SamAndMaxWorld) -> None:
     create_regular_locations(world)
-    #create_events(world)
+    create_events(world)
 
 def create_regular_locations(world: SamAndMaxWorld) -> None:
-    logger = logging.getLogger(__name__)
     
     for itemId, smItem in ItemHelper.IdItems().items():
 
@@ -36,7 +33,7 @@ def create_regular_locations(world: SamAndMaxWorld) -> None:
             continue
 
         locId = CompositeIdFromLocation(smItem.location)
-        locName = CompositeNameFromLocationSimple(smItem.location)
+        locName = CompositeNameFromLocation(smItem.location)
         region = world.get_region(locName)
 
         locCode = int(f"{locId}{itemId}")
@@ -44,10 +41,10 @@ def create_regular_locations(world: SamAndMaxWorld) -> None:
         location = SamAndMaxLocation(world.player, f"{smItem.name} at {locName}", locCode, region)
 
         region.locations.append(location)
+        
+        # item = world.create_item(smItem.name)
 
-        item = world.create_item(smItem.name)
-
-        location.place_locked_item(item)
+        # location.place_locked_item(item)
 
         # regionById = regionIds[smItem.location.id]
         # regionName = regionById.name
@@ -62,3 +59,7 @@ def create_regular_locations(world: SamAndMaxWorld) -> None:
         # logger.info(f"Add Location: {location.name}")
         # region.locations.append(location)
 
+    
+def create_events(world: SamAndMaxWorld) -> None:
+    credits = world.get_region("End Game Credit")
+    credits.add_event("Victory", location_type=SamAndMaxLocation, item_type=SamAndMaxItem)

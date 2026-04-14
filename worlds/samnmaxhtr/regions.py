@@ -14,20 +14,24 @@ def create_and_connect_regions(world: SamAndMaxWorld) -> None:
     connect_regions(world)
 	
 def create_all_regions(world: SamAndMaxWorld) -> None:
-    world.multiworld.regions += [ SamAndMaxRegion(x) for x in RegionHelper.NameToId().keys()]
+    world.multiworld.regions += [ SamAndMaxRegion(x, world.player, world.multiworld) for x in RegionHelper.NameIdMapping().keys()]
 
 def connect_regions(world: SamAndMaxWorld) -> None:
-
+    
     for name, regionC in RegionHelper.NameRegions().items():
         srcRegion = world.get_region(name)
 
+        if regionC.SmRegionC.connects is None:
+            continue
+
         for con in regionC.SmRegionC.connects:
-            compName = CompositeNameFromLocation(regionC, con)
+            compName = CompositeNameFromLocation(con)
+
             dstRegion = world.get_region(compName)
             
             # TODO: Condition
             srcRegion.connect(dstRegion, f"{srcRegion.name} to {dstRegion.name}")
-        
+
         
             # req: list[str] | None = None
                         

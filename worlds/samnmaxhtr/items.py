@@ -6,13 +6,12 @@ if TYPE_CHECKING:
     from . import SamAndMaxWorld
 
 from BaseClasses import Item, ItemClassification
-from .itemHelper import ItemHelper
-
+from .itemHelper import ItemHelper, IsMax, IsWires, IsMiniGame
 class SamAndMaxItem(Item):
     game = "Sam and Max - Hit the Road"
 
 def create_item_from_name(world: SamAndMaxWorld, name: str) -> SamAndMaxItem:
-    item = ItemHelper.NameItems()[str]
+    item = ItemHelper.NameItems()[name]
     id = ItemHelper.NameToId(item.name)
 
     classification = ItemClassification.progression if item.progression else ItemClassification.filler
@@ -20,15 +19,16 @@ def create_item_from_name(world: SamAndMaxWorld, name: str) -> SamAndMaxItem:
     return SamAndMaxItem(name, classification=classification, code=id, player=world.player)
 
 def create_all_items(world: SamAndMaxWorld) -> None:
+
     for id, item in ItemHelper.IdItems().items():
 
-        if id == 35 and world.options.start_without_max.value == 0:
+        if IsMax(id) and world.options.start_without_max.value == 0:
             continue
 
-        if id == 299 and world.options.include_wires.value == 0:
+        if IsWires(id) and world.options.include_wires.value == 0:
             continue
 
-        if (id == 116 or id == 117 or id == 128) and world.options.include_minigames.value == 0:
+        if IsMiniGame(id) and world.options.include_minigames.value == 0:
             continue
         
         item = world.create_item(item.name)
