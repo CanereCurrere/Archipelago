@@ -1,12 +1,20 @@
 from BaseClasses import Region, Location, Item
 
-class SamAndMaxLocationContainer:
+class SamAndMaxRegion(Region):
+    id: int
+
+class SamAndMaxLocation(Location):
+    game = "Sam and Max - Hit the Road"
+
+class SamAndMaxItem(Item):
+    game = "Sam and Max - Hit the Road"
+class SamAndMaxConnectionContainer:
     id: int
 
     def __init__(self, id: int):
         self.id = id
 
-class SamAndMaxSubLocationContainer(SamAndMaxLocationContainer):
+class SamAndMaxSubConnectionContainer(SamAndMaxConnectionContainer):
     item: int
     state: int
 
@@ -24,8 +32,21 @@ class SubRegion:
         self.state = state
         self.name = name
 
-class SamAndMaxItem(Item):
-    game = "Sam and Max - Hit the Road"
+class SamAndMaxLocationContainer:
+    id: int
+
+    def __init__(self, id: int):
+        self.id = id
+
+class SamAndMaxSubLocationContainer(SamAndMaxLocationContainer):
+    item: int
+    state: int
+
+    def __init__(self, id: int, item: int, state: int):
+        super().__init__(id)
+        self.item = item
+        self.state = state
+
 
 class SamAndMaxItemContainer:
     name: str
@@ -41,11 +62,6 @@ class SamAndMaxItemContainer:
         self.locationReq = locationReq
         self.progression = progression == True
 
-class SamAndMaxLocation(Location):
-    game = "Sam and Max - Hit the Road"
-
-class SamAndMaxRegion(Region):
-    id: int
 
 class SamAndMaxRegionContainer:
     name: str
